@@ -7,8 +7,8 @@ const AdminQuestionForm = () => (
 
     <div className="field">
       <label htmlFor="admin-type">Tipo</label>
-      <select id="admin-type" name="type" defaultValue="choice">
-        <option value="choice">Opción múltiple</option>
+      <select id="admin-type" name="type" defaultValue="single">
+        <option value="single">Opción múltiple</option>
         <option value="text">Respuesta abierta</option>
       </select>
     </div>
