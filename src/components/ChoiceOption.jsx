@@ -1,10 +1,10 @@
 const ChoiceOption = ({ questionId, option }) => {
-  const inputId = `question-${questionId}-${option.value}`;
+  const campo = `question-${questionId}-${option.value}`;
 
   return (
     <div className="choice-option">
-      <input id={inputId} type="radio" name={`question-${questionId}`} value={option.value} />
-      <label htmlFor={inputId}>{option.label}</label>
+      <input id={campo} type="radio" name={`question-${questionId}`} value={option.value} />
+      <label htmlFor={campo}>{option.label}</label>
     </div>
   );
 };

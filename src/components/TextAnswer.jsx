@@ -1,10 +1,10 @@
 const TextAnswer = ({ questionId }) => {
-  const textareaId = `question-${questionId}-answer`;
+  const campo = `question-${questionId}-answer`;
 
   return (
     <div className="field">
-      <label htmlFor={textareaId}>Tu respuesta</label>
-      <textarea id={textareaId} name={`question-${questionId}`} rows="4" />
+      <label htmlFor={campo}>Tu respuesta</label>
+      <textarea id={campo} name={`question-${questionId}`} rows="4" />
     </div>
   );
 };
