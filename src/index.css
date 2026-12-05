@@ -88,3 +88,10 @@ textarea:focus-visible {
 
 .choice-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
 .choice-option label { font-weight: 400; }
+
+.app-progress { margin: 0.25rem 0 0; font-size: 0.95rem; }
+
+button:disabled {
+  background: #9fb3a8;
+  cursor: not-allowed;
+}

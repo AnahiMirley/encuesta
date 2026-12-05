@@ -1,9 +1,9 @@
-const ChoiceOption = ({ questionId, option }) => {
+// 03-09: la opción ya no guarda nada; avisa hacia arriba con onAnswer.
+const ChoiceOption = ({ questionId, option, onAnswer }) => {
   const campo = `question-${questionId}-${option.value}`;
 
-  // 03-08: el manejador se define dentro del componente y se pasa SIN paréntesis.
   const handleChange = (event) => {
-    console.log(`Pregunta ${questionId}:`, event.target.value);
+    onAnswer(questionId, event.target.value);
   };
 
   return (
