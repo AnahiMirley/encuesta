@@ -11,7 +11,7 @@ import questions from "./data/questions.js";
 
 // Las tres pantallas apiladas (todavía no hay rutas).
 const App = () => {
-  // 03-09: las respuestas viven en un solo objeto { idDePregunta: valor }.
+  // 03-09 y 03-10: answers vive en App, el dueño común. Un solo objeto { idDePregunta: valor }.
   const [answers, setAnswers] = useState({});
 
   // Se reemplaza el objeto con spread; nunca se muta el state.
@@ -30,25 +30,59 @@ const App = () => {
     <>
       <Header answered={answered} total={questions.length} />
       <main className="app-main">
-        <Panel id="register" title="Registro">
+        <Panel title="Registro">
           <RegisterForm />
         </Panel>
 
-        <Panel id="survey" title="Preguntas">
+        <Panel title="Preguntas">
           <QuestionCard question={questions[0]} number={1} total={questions.length}>
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[0]} onAnswer={handleAnswer} />
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[1]} onAnswer={handleAnswer} />
-            <ChoiceOption questionId={questions[0].id} option={questions[0].options[2]} onAnswer={handleAnswer} />
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[0]}
+              checked={answers[questions[0].id] === questions[0].options[0].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[1]}
+              checked={answers[questions[0].id] === questions[0].options[1].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[0].id}
+              option={questions[0].options[2]}
+              checked={answers[questions[0].id] === questions[0].options[2].value}
+              onAnswer={handleAnswer}
+            />
           </QuestionCard>
 
           <QuestionCard question={questions[1]} number={2} total={questions.length}>
-            <ChoiceOption questionId={questions[1].id} option={questions[1].options[0]} onAnswer={handleAnswer} />
-            <ChoiceOption questionId={questions[1].id} option={questions[1].options[1]} onAnswer={handleAnswer} />
-            <ChoiceOption questionId={questions[1].id} option={questions[1].options[2]} onAnswer={handleAnswer} />
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[0]}
+              checked={answers[questions[1].id] === questions[1].options[0].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[1]}
+              checked={answers[questions[1].id] === questions[1].options[1].value}
+              onAnswer={handleAnswer}
+            />
+            <ChoiceOption
+              questionId={questions[1].id}
+              option={questions[1].options[2]}
+              checked={answers[questions[1].id] === questions[1].options[2].value}
+              onAnswer={handleAnswer}
+            />
           </QuestionCard>
 
           <QuestionCard question={questions[2]} number={3} total={questions.length}>
-            <TextAnswer questionId={questions[2].id} onAnswer={handleAnswer} />
+            <TextAnswer
+              questionId={questions[2].id}
+              value={answers[questions[2].id] ?? ""}
+              onAnswer={handleAnswer}
+            />
           </QuestionCard>
 
           <button type="button" onClick={handleClear} disabled={answered === 0}>
@@ -56,7 +90,7 @@ const App = () => {
           </button>
         </Panel>
 
-        <Panel id="admin" title="Administración">
+        <Panel title="Administración">
           <AdminQuestionForm />
         </Panel>
       </main>
