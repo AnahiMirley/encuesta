@@ -1,5 +1,5 @@
-// 03-09: la opción ya no guarda nada; avisa hacia arriba con onAnswer.
-const ChoiceOption = ({ questionId, option, onAnswer }) => {
+// 03-10: los datos bajan (checked) y los eventos suben (onAnswer).
+const ChoiceOption = ({ questionId, option, checked, onAnswer }) => {
   const campo = `question-${questionId}-${option.value}`;
 
   const handleChange = (event) => {
@@ -13,6 +13,7 @@ const ChoiceOption = ({ questionId, option, onAnswer }) => {
         type="radio"
         name={`question-${questionId}`}
         value={option.value}
+        checked={checked}
         onChange={handleChange}
       />
       <label htmlFor={campo}>{option.label}</label>
